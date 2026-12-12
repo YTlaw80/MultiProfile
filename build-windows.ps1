@@ -1,0 +1,14 @@
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+if (-not $env:GEODE_SDK) { $env:GEODE_SDK = "$PSScriptRoot\.deps\sdk" }
+if (-not $env:GEODE_BINDINGS_REPO_PATH) { $env:GEODE_BINDINGS_REPO_PATH = "$PSScriptRoot\.deps\bindings" }
+if (!(Test-Path "$env:GEODE_SDK\bin\6.1.0\Geode.lib")) { throw "Geode SDK 6.1.0 with Geode.lib is required" }
+if (!(Test-Path "$env:GEODE_BINDINGS_REPO_PATH\bindings\2.2091")) { throw "Geode bindings c6ebc08 are required" }
+cmake -S . -B build/native-win -A x64 -DGEODE_DISABLE_CLI_CALLS=ON
+if ($LASTEXITCODE) { throw "CMake configuration failed" }
+cmake --build build/native-win --config Release --parallel 4
+if ($LASTEXITCODE) { throw "Build failed" }
+& .\build\native-win\Release\slots-test.exe
+if ($LASTEXITCODE) { throw "Slot tests failed" }
+Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,build/native-win/Release/ytlaw80.multi_profile.dll -DestinationPath build/native-win/ytlaw80.multi_profile.zip -Force
+Move-Item build/native-win/ytlaw80.multi_profile.zip build/native-win/ytlaw80.multi_profile.geode -Force

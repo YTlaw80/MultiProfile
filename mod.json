@@ -1,0 +1,16 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "mac": "2.2091",
+    "win": "2.2091",
+    "ios": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "ytlaw80.multi_profile",
+  "name": "Multi Profile",
+  "version": "v1.0.0",
+  "developer": "ytlaw80",
+  "description": "Separate game saves, Geode mod settings and resources. Preview accounts, icons and stats in Account > More > Multi Profiles.",
+  "early-load": true,
+  "load-priority": -4000
+}
