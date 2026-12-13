@@ -10,5 +10,5 @@ cmake --build build/native-win --config Release --parallel 4
 if ($LASTEXITCODE) { throw "Build failed" }
 & .\build\native-win\Release\slots-test.exe
 if ($LASTEXITCODE) { throw "Slot tests failed" }
-Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,build/native-win/Release/ytlaw80.multi_profile.dll -DestinationPath build/native-win/ytlaw80.multi_profile.zip -Force
+Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,logo.png,build/native-win/Release/ytlaw80.multi_profile.dll -DestinationPath build/native-win/ytlaw80.multi_profile.zip -Force
 Move-Item build/native-win/ytlaw80.multi_profile.zip build/native-win/ytlaw80.multi_profile.geode -Force

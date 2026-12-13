@@ -10,6 +10,13 @@
   "name": "Multi Profile",
   "version": "v1.0.0",
   "developer": "ytlaw80",
+  "links": {
+    "source": "https://github.com/YTlaw80/MultiProfile"
+  },
+  "tags": [
+    "utility",
+    "offline"
+  ],
   "description": "Separate game saves, Geode mod settings and resources. Preview accounts, icons and stats in Account > More > Multi Profiles.",
   "early-load": true,
   "load-priority": -4000

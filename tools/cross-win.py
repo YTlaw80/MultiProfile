@@ -67,7 +67,7 @@ link('slots-test.exe',[compile_one(('test',root/'tests/slots.cpp'))],'kernel32.l
 dll = 'ytlaw80.multi_profile.dll'
 link(dll,objects,'/dll Geode.lib libcocos2d.lib libExtensions.lib glew32.lib fmod.lib opengl32.lib kernel32.lib user32.lib shell32.lib advapi32.lib ws2_32.lib userenv.lib delayimp.lib ole32.lib')
 with zipfile.ZipFile(build/'ytlaw80.multi_profile.geode','w',zipfile.ZIP_DEFLATED) as z:
-    for item in ('mod.json', 'about.md', 'changelog.md', 'LICENSE.txt'):
+    for item in ('mod.json', 'about.md', 'changelog.md', 'LICENSE.txt', 'logo.png'):
         z.write(item)
     z.write(build/dll,dll)
 print('Windows package:', build/'ytlaw80.multi_profile.geode')

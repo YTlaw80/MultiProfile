@@ -10,7 +10,7 @@ package() {
   local out=$1
   shift
   local tmp="$out.new.zip"
-  zip -qj -FS "$tmp" mod.json about.md changelog.md LICENSE.txt "$@"
+  zip -qj -FS "$tmp" mod.json about.md changelog.md LICENSE.txt logo.png "$@"
   unzip -tq "$tmp"
   mv "$tmp" "$out.geode"
 }
