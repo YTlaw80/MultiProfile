@@ -1,3 +1,11 @@
+# v1.0.1
+
+- Added the mod icon, GitHub source link, and Utility and Offline tags.
+- Added a Korean description and aligned the package version with the GitHub release title.
+
+- 모드 아이콘, GitHub 소스 링크와 Utility, Offline 태그를 추가했습니다.
+- 한국어 설명을 추가하고 패키지 버전을 GitHub 릴리스 제목과 맞췄습니다.
+
 # v1.0.0
 
 First public release of Multi Profile.
