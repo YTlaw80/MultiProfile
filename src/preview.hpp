@@ -52,10 +52,11 @@ inline std::optional<Info> load(fs::path const& root,int id) {
 }
 inline bool save(fs::path const& root,int id,Info const& p) {
     if (!valid(p) || !slots::ensureBase(root) || !slots::ready(root,id)) return false;
-    if (load(root,id)==p) return true;
+    auto file=path(root,id);
+    if (loadFile(file)==p) return true;
     std::string text=p.account+"\n";
     for (int value:{p.cube,p.primary,p.secondary,p.glow,p.stars,p.moons,p.diamonds,p.demons})
         text+=std::to_string(value)+"\n";
-    return slots::writeText(path(root,id),text);
+    return slots::writeText(file,text);
 }
 }

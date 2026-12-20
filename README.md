@@ -10,7 +10,7 @@
 
 **Manage separate Geometry Dash accounts, progress, and created levels on one device.** Keep your existing save in **Main** and use a different account and mod settings in a practice profile.
 
-`v1.0.2` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.3` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
 
 > **Profiles switch when the game restarts.** Pressing `Select` schedules the switch. After restarting, check that `Playing` appears on the profile you chose.
 
@@ -148,7 +148,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 
 **Geometry Dash의 계정과 진행도, 제작 레벨을 한 기기에서 프로필별로 관리하세요.** 평소 쓰던 세이브는 **Main**에 두고, 연습용 프로필에서는 다른 계정과 모드 설정을 사용할 수 있습니다.
 
-`v1.0.2` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.3` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
 
 > **프로필은 게임을 다시 시작할 때 바뀝니다.** `Select`를 누른 뒤에도 지금 플레이 중인 프로필은 그대로입니다. 재실행 후 `Playing`이 원하는 프로필에 표시되는지 확인하세요.
 

@@ -128,7 +128,7 @@ inline bool select(fs::path const& root, int n) {
     return ensureBase(root) && ready(root,n) && writeText(root/"MultiProfile/next",std::to_string(n));
 }
 
-struct Profile { int id; std::string name; };
+struct Profile { int id; std::string name; bool operator==(Profile const&) const = default; };
 inline fs::path namePath(fs::path const& root,int id) {
     return id ? root/prefix(id)/"profile-name.txt" : root/"MultiProfile/main-name.txt";
 }
@@ -161,7 +161,7 @@ inline void applyOrder(fs::path const& file,std::vector<Profile>& rows) {
 }
 // The old menu pre-created five directories. Only omit unused placeholders.
 // Keep the actual directory ID stable regardless of display order or name.
-inline std::vector<Profile> list(fs::path const& root,int active,std::error_code& ec) {
+inline std::vector<Profile> list(fs::path const& root,int active,std::error_code& ec,int next) {
     ec.clear();
     std::vector<Profile> rows{{0,"Main"}};
     auto base = root/"MultiProfile";
@@ -170,21 +170,30 @@ inline std::vector<Profile> list(fs::path const& root,int active,std::error_code
         return rows;
     }
     rows.front().name=displayName(root,0);
-    int next=read(root);
     for (fs::directory_iterator it(base,ec),end; !ec && it!=end; it.increment(ec)) {
         auto const& dir=it->path();
         auto file=dir.filename().u8string();
         if (!file.starts_with(u8"slot-") || !directory(dir)) continue;
         auto id=parseID(std::string_view(reinterpret_cast<char const*>(file.data()+5),file.size()-5));
         if (!id) continue;
-        if (id!=active && id!=next && fs::is_empty(dir,ec)) continue;
-        if (ec) break;
-        rows.push_back({id,displayName(root,id)});
+        // A named profile is nonempty. Only probe legacy placeholders
+        // when no name was found. Never follow a slot symlink.
+        auto name=cleanName(readText(dir/"profile-name.txt"));
+        if (name.empty()) {
+            if (id!=active && id!=next && fs::is_empty(dir,ec)) continue;
+            if (ec) break;
+            name=label(id);
+        }
+        rows.push_back({id,std::move(name)});
     }
     applyOrder(base/"order.txt",rows);
     return rows;
 }
-inline bool reorder(fs::path const& root,int active,int id,int direction) {
+inline std::vector<Profile> list(fs::path const& root,int active,std::error_code& ec) {
+    return list(root,active,ec,read(root));
+}
+inline bool reorder(fs::path const& root,int active,int id,int direction,
+                    std::vector<Profile>* committed=nullptr) {
     if (direction!=-1 && direction!=1) return false;
     std::error_code ec;
     auto rows=list(root,active,ec);
@@ -195,7 +204,9 @@ inline bool reorder(fs::path const& root,int active,int id,int direction) {
     std::iter_swap(row,row+direction);
     std::string order;
     for (auto const& item:rows) order+=std::to_string(item.id)+"\n";
-    return writeText(root/"MultiProfile/order.txt",order);
+    if (!writeText(root/"MultiProfile/order.txt",order)) return false;
+    if (committed) *committed=std::move(rows);
+    return true;
 }
 inline bool canDelete(int id,int active,int next) {
     return id>0 && id!=active && id!=next;

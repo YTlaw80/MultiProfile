@@ -534,7 +534,8 @@ class ProfilePicker final : public Popup {
         if (inTrash) { leaveTrash(); return; }
         if (!restarting) Popup::onClose(sender);
     }
-    void showSelection() {
+    void showSelection() { showSelection(slots::restartTarget(rootPath(),active)); }
+    void showSelection(int next) {
         if (inTrash) {
             restartButton->setVisible(false);
             restartButton->setEnabled(false);
@@ -546,7 +547,7 @@ class ProfilePicker final : public Popup {
             }
             return;
         }
-        pending=slots::restartTarget(rootPath(),active);
+        pending=next;
         restartButton->setVisible(pending>=0);
         restartButton->setEnabled(pending>=0 && !restarting);
         if (pathMismatch) tip="Save paths differ. Restart in Main.";
@@ -577,13 +578,15 @@ class ProfilePicker final : public Popup {
     void moveRow(CCObject* sender,int direction) {
         if (!managing || restarting) return;
         int id=static_cast<CCNode*>(sender)->getTag();
-        if (!slots::reorder(rootPath(),active,id,direction)) {
+        std::vector<slots::Profile> committed;
+        if (!slots::reorder(rootPath(),active,id,direction,&committed)) {
             FLAlertLayer::create("Cannot move","Check folder permissions and try again.","OK")->show();
             return;
         }
         // Retain the current menu until its touch callback finishes.
-        geode::queueInMainThread([picker=Ref<ProfilePicker>(this),id] {
-            if (picker->getParent()) picker->reload(false,id);
+        geode::queueInMainThread([picker=Ref<ProfilePicker>(this),id,profiles=std::move(committed)]() mutable {
+            if (picker->getParent() && picker->managing && !picker->inTrash)
+                picker->reload(false,id,-1.f,std::move(profiles));
         });
     }
     void moveUp(CCObject* sender) { moveRow(sender,-1); }
@@ -639,10 +642,13 @@ class ProfilePicker final : public Popup {
         remove->setTag(id);
         menu->addChild(remove);
     }
-    void reload(bool added,int focus=-1,float start=-1.f) {
+    void reload(bool added,int focus=-1,float start=-1.f,std::vector<slots::Profile> profiles={}) {
         auto offset=start<0 ? scroll->getScrollFromTop() : start;
         std::error_code ec;
-        auto profiles=inTrash ? profileTrash::list(rootPath(),ec) : slots::list(rootPath(),active,ec);
+        // Use one selection snapshot for display. Actions revalidate on disk.
+        int next=inTrash ? -1 : slots::restartTarget(rootPath(),active);
+        if (inTrash) profiles=profileTrash::list(rootPath(),ec);
+        else if (profiles.empty()) profiles=slots::list(rootPath(),active,ec,next);
         if (inTrash) deleted=profiles;
         else deleted.clear();
         setTitle(inTrash ? "Trash" : "Multi Profiles");
@@ -653,7 +659,6 @@ class ProfilePicker final : public Popup {
         backButton->setVisible(inTrash);
         emptyTrash->setVisible(inTrash && profiles.empty() && !ec);
         auto live=inTrash ? std::optional<preview::Info>{} : refreshPreview();
-        auto next=slots::read(rootPath());
         auto content=scroll->m_contentLayer;
         rows.clear();
         content->removeAllChildrenWithCleanup(true);
@@ -702,7 +707,7 @@ class ProfilePicker final : public Popup {
             action(menu,this,menu_selector(ProfilePicker::edit),"Rename",{325,51},62,id,true,25.f);
             action(menu,this,menu_selector(ProfilePicker::choose),"Select",{325,21},62,id,false,25.f);
         }
-        showSelection();
+        showSelection(next);
         bar->setVisible(height>viewHeight);
         scroll->scrollToFromTop(added ? height-viewHeight : offset);
         if (ec) geode::queueInMainThread([] {

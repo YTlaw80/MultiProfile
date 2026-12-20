@@ -1,3 +1,13 @@
+# v1.0.3
+
+- Profile lists open faster, especially when you have many named profiles.
+- Reordering now reuses the saved order immediately, avoiding a second scan of all profile folders.
+- Reduced repeated reads of previews and the next profile. Restart and delete actions still check the selection before proceeding.
+
+- 이름을 지정한 프로필이 많을 때 목록을 더 빠르게 불러옵니다.
+- 순서를 바꾸면 저장한 목록을 바로 사용해 전체 프로필 폴더를 다시 읽는 작업을 줄였습니다.
+- 미리보기와 다음 실행 프로필을 반복해서 읽는 작업을 줄였습니다. 재시작과 삭제 직전에는 선택 상태를 다시 확인합니다.
+
 # v1.0.2
 
 - New profiles no longer inherit Main's VERSUS sign-in, titles, cosmetics or account caches. HUD layout, volume and low detail settings are retained.

@@ -157,7 +157,13 @@ int main() {
     // Reorder with Main in the middle and a non-maximal ID at the end.
     assert(!slots::reorder(root,12,0,-1) && !slots::reorder(root,12,15,1));
     assert(!slots::reorder(root,12,9,2) && !slots::reorder(root,12,42,-1));
-    assert(slots::reorder(root,12,0,1) && slots::reorder(root,12,15,-1));
+    std::vector<slots::Profile> committed;
+    assert(slots::reorder(root,12,0,1,&committed));
+    assert(committed==slots::list(root,12,error) && !error);
+    assert(!slots::reorder(root,12,42,-1,&committed));
+    assert(committed==slots::list(root,12,error) && !error);
+    assert(slots::reorder(root,12,15,-1,&committed));
+    assert(committed==slots::list(root,12,error) && !error);
     rows=slots::list(root,12,error);
     assert(!error && rows[0].id==1 && rows[1].id==0 && rows.back().id==14);
     assert(slots::saveName(root,12,-1,"New after sort")==ok);
