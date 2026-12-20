@@ -32,6 +32,11 @@ inline bool copyEntry(fs::path const& relative, size_t kind) {
     if (id=="ytlaw80.multi_profile" || id=="local.multi_profile" || id=="local.korean_text" ||
          (kind!=Resources && id=="geode.loader")) return false;
     if (kind==Resources) return true;
+    if (id==".dankmeme.argon-data.json") return false;
+    if (id=="tipp7.versus" && relative.has_parent_path()) {
+        // Never clone saved.json, backup files or account caches into a new slot.
+        return kind==Saves && relative=="tipp7.versus/settings.json";
+    }
     auto u8 = relative.filename().u8string();
     std::string name(u8.begin(),u8.end());
     for (char& c : name) c=static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
@@ -71,7 +76,8 @@ inline void seedTree(fs::path const& source,fs::path const& target,size_t kind) 
 }
 // Only publish a complete copy. Main and previously published slots are never
 // rotated, deleted, synchronized or used as a destination.
-inline Roots prepare(fs::path const& root,int slot,Roots const& main) {
+using PreferenceWriter = void (*)(fs::path const&, fs::path const&);
+inline Roots prepare(fs::path const& root,int slot,Roots const& main,PreferenceWriter writeVersus=nullptr) {
     if (!slot || !slots::ready(root,slot)) throw std::runtime_error("Missing profile");
     auto folder=root/slots::prefix(slot);
     auto dest=folder/"geode";
@@ -82,6 +88,13 @@ inline Roots prepare(fs::path const& root,int slot,Roots const& main) {
         try {
             auto targets=paths(tmp);
             for(size_t i=0;i<targets.size();++i) seedTree(main[i],targets[i],i);
+            auto versus=main[Saves]/"tipp7.versus";
+            if (writeVersus && slots::directory(versus) &&
+                fs::is_regular_file(fs::symlink_status(versus/"saved.json"))) {
+                auto out=targets[Saves]/"tipp7.versus";
+                ensureDirectory(out);
+                writeVersus(versus/"saved.json",out/"saved.json");
+            }
             std::ofstream mark(tmp/".initialized",std::ios::binary);
             mark<<"1";
             mark.close();

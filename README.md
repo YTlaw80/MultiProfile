@@ -10,7 +10,7 @@
 
 **Manage separate Geometry Dash accounts, progress, and created levels on one device.** Keep your existing save in **Main** and use a different account and mod settings in a practice profile.
 
-`v1.0.1` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.2` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
 
 > **Profiles switch when the game restarts.** Pressing `Select` schedules the switch. After restarting, check that `Playing` appears on the profile you chose.
 
@@ -46,6 +46,7 @@ Use a practice profile to check that your saves stay separate from Main.
 | --- | --- |
 | Game account, progress, and created levels | Starts with a fresh local save. |
 | Mod settings, saved values, and user resources in standard Geode folders | Copies Main's data once, **the first time you launch the profile**. Each profile saves later changes independently. |
+| VERSUS | Keeps preferences such as HUD layout, music volume and low detail mode. New profiles start without Main's VERSUS sign-in, titles, cosmetics or account caches. Previously initialized profiles are unchanged. |
 | Installed mods, which mods are enabled, and Geode loader settings | Shared across all profiles. |
 | Online accounts and cloud saves | Signing in to the same account gives both profiles access to the same server data. Check the account and profile before using cloud Save or Load. |
 
@@ -147,7 +148,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 
 **Geometry Dash의 계정과 진행도, 제작 레벨을 한 기기에서 프로필별로 관리하세요.** 평소 쓰던 세이브는 **Main**에 두고, 연습용 프로필에서는 다른 계정과 모드 설정을 사용할 수 있습니다.
 
-`v1.0.1` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.2` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
 
 > **프로필은 게임을 다시 시작할 때 바뀝니다.** `Select`를 누른 뒤에도 지금 플레이 중인 프로필은 그대로입니다. 재실행 후 `Playing`이 원하는 프로필에 표시되는지 확인하세요.
 
@@ -183,6 +184,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 | --- | --- |
 | 게임 계정, 진행도, 제작 레벨 | 별도 로컬 세이브에서 처음부터 시작합니다. |
 | Geode 표준 경로의 모드 설정, 저장값, 사용자 리소스 | **처음 실행하는 시점**의 Main 데이터를 한 번 복사합니다. 그 뒤 각 프로필에서 따로 저장합니다. |
+| VERSUS | HUD 배치, 음악 볼륨, 저사양 모드 등의 설정은 유지합니다. 새 프로필에는 Main의 VERSUS 로그인 정보, 칭호, 꾸미기 기록과 계정별 캐시를 복사하지 않습니다. 이미 사용 중인 프로필은 그대로 유지됩니다. |
 | 설치한 모드, 모드 활성화 여부, Geode 로더 설정 | 모든 프로필에서 공유합니다. |
 | 온라인 계정과 클라우드 | 같은 계정에 로그인하면 서버 데이터도 공유합니다. 클라우드 Save 또는 Load 전에 계정과 프로필을 모두 확인하세요. |
 

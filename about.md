@@ -15,6 +15,8 @@ To cancel a switch, select the **Playing** profile again. If your launcher does 
 
 A new profile starts with a fresh game save. On first launch it copies Main's Geode mod settings and resources once. Later changes stay separate. Installed mods and their enabled status are shared.
 
+New profiles keep VERSUS preferences such as HUD layout and music volume. Sign-in details and account caches are excluded. Existing profiles stay unchanged.
+
 Use **Manage Profiles** to reorder the list or move a profile to Trash. Open the trash can at the bottom left to **Restore** it. **Erase** permanently removes its local files after confirmation.
 
 ## Korean names
@@ -41,6 +43,8 @@ Back up your save folder, including MultiProfile. Finish platformer sessions bef
 ## 프로필별로 달라지는 항목
 
 새 프로필은 빈 게임 세이브로 시작합니다. 처음 실행할 때 **Main**의 Geode 모드 설정과 사용자 리소스를 한 번 복사합니다. 이후 변경 사항은 각 프로필에 따로 저장됩니다. 설치된 모드 목록과 활성화 상태는 모든 프로필이 공유합니다.
+
+새 프로필에 VERSUS의 HUD 배치와 음악 볼륨 등은 유지되며 로그인 정보와 계정별 캐시는 복사되지 않습니다. 기존 프로필은 그대로 유지됩니다.
 
 **Manage Profiles**에서 목록 순서를 바꾸거나 프로필을 휴지통으로 옮길 수 있습니다. 왼쪽 아래의 휴지통을 열고 **Restore**를 누르면 복구됩니다. **Erase**를 누르고 삭제를 확인하면 해당 프로필의 로컬 파일이 영구 삭제됩니다.
 

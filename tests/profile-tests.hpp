@@ -9,6 +9,15 @@ inline void testModProfiles(std::filesystem::path const& root) {
             assert(!profile::copyEntry(fs::path(id)/"file",kind));
         assert(profile::copyEntry(fs::path("ytlaw80.korean_text")/"file",kind));
     }
+    // Account-bearing files must never reach the generic byte-for-byte copy path.
+    for (auto kind : {profile::Saves,profile::Config,profile::Persistent}) {
+        for (auto name : {"saved.json","saved.json.bak","cache/player.json","auth.json"}) {
+            assert(!profile::copyEntry(fs::path("tipp7.versus")/name,kind));
+        }
+        assert(!profile::copyEntry(".dankmeme.argon-data.json",kind));
+    }
+    assert(profile::copyEntry("tipp7.versus/settings.json",profile::Saves));
+    assert(profile::copyEntry("tipp7.versus/icon.png",profile::Resources));
     auto main=profile::paths(root/"MainMods");
     for(auto const& folder:main) {
         fs::create_directories(folder/"demo.example");

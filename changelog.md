@@ -1,3 +1,11 @@
+# v1.0.2
+
+- New profiles no longer inherit Main's VERSUS sign-in, titles, cosmetics or account caches. HUD layout, volume and low detail settings are retained.
+- Existing profiles are left untouched. This update does not reset online records.
+
+- 새 프로필에 Main의 VERSUS 로그인 정보, 칭호, 꾸미기 기록과 계정별 캐시가 복사되던 문제를 수정했습니다. HUD 배치, 음량, 저사양 설정은 유지됩니다.
+- 이미 사용하던 프로필은 변경하지 않습니다. 서버에 저장된 전적도 그대로 유지됩니다.
+
 # v1.0.1
 
 - Added the mod icon, GitHub source link, and Utility and Offline tags.

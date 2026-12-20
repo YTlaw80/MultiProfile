@@ -1,5 +1,6 @@
 #pragma once
 #include "profile-files.hpp"
+#include "versus-settings.hpp"
 #include <Geode/loader/ModSettingsManager.hpp>
 #include <Geode/utils/file.hpp>
 #include <Geode/utils/addresser.hpp>
@@ -88,7 +89,7 @@ inline size_t activate(fs::path const& root,int slot,bool& committed) {
             throw std::runtime_error("Mod save layout mismatch: "+id);
         targets.push_back(mod);
     }
-    auto to=prepare(root,slot,main);
+    auto to=prepare(root,slot,main,seedVersusPreferences);
     std::vector<State> states;
     for(auto mod:targets) {
         auto id=std::string(mod->getID().view());
