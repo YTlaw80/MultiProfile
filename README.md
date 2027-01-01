@@ -10,7 +10,7 @@
 
 **Manage separate Geometry Dash accounts, progress, and created levels on one device.** Keep your existing save in **Main** and use a different account and mod settings in a practice profile.
 
-`v1.0.3` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.4` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.2.1
 
 > **Profiles switch when the game restarts.** Pressing `Select` schedules the switch. After restarting, check that `Playing` appears on the profile you chose.
 
@@ -127,7 +127,7 @@ cd ~/Source/MultiProfile
 ```
 
 - On a configured Mac, `all` produces `build/ytlaw80.multi_profile.geode` and `mobile` produces `build/mobile/ytlaw80.multi_profile.geode`. Other targets are `mac`, `windows`, `ios`, `android`, `android32`, and `android64`. Install the package and launch the game separately.
-- Prepare `.deps` with Geode SDK 6.1.0, bindings at `c6ebc0888048bebfb55dabb91b9676604317208e`, Codegen, the CPM cache, and platform tools. The source ZIP excludes the cache. Mac and iOS builds use Xcode. Android uses NDK r29. Windows cross-compilation uses Python 3, Clang, Rust's lld-link, and Windows headers and libraries.
+- Prepare `.deps` with Geode SDK 6.2.1, bindings at `a5dce6f769ca335e5bdbfb7e04b691cafb73d46c`, Codegen, the CPM cache, and platform tools. The source ZIP excludes the cache. Mac and iOS builds use Xcode. Android uses NDK r29. Windows cross-compilation uses Python 3, Clang, Rust's lld-link, and Windows headers and libraries.
 - On a Windows PC, install the Visual Studio x64 C++ tools, Git, and CMake, and make sure the SDK includes `Geode.lib`. Set `GEODE_SDK` and `GEODE_BINDINGS_REPO_PATH`, then run `.\build-windows.ps1` in PowerShell.
 
 #### Test coverage
@@ -148,7 +148,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 
 **Geometry Dash의 계정과 진행도, 제작 레벨을 한 기기에서 프로필별로 관리하세요.** 평소 쓰던 세이브는 **Main**에 두고, 연습용 프로필에서는 다른 계정과 모드 설정을 사용할 수 있습니다.
 
-`v1.0.3` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.1.0
+`v1.0.4` · `ytlaw80.multi_profile` · Geometry Dash 2.2091 · Geode 6.2.1
 
 > **프로필은 게임을 다시 시작할 때 바뀝니다.** `Select`를 누른 뒤에도 지금 플레이 중인 프로필은 그대로입니다. 재실행 후 `Playing`이 원하는 프로필에 표시되는지 확인하세요.
 
@@ -265,7 +265,7 @@ cd ~/Source/MultiProfile
 ```
 
 - 준비된 Mac에서 `all`은 `build/ytlaw80.multi_profile.geode`를, `mobile`은 `build/mobile/ytlaw80.multi_profile.geode`를 만듭니다. `mac`, `windows`, `ios`, `android`, `android32`, `android64`도 선택할 수 있습니다. 설치와 게임 실행은 별도입니다.
-- 로컬 `.deps`에는 Geode SDK 6.1.0, 바인딩 `c6ebc0888048bebfb55dabb91b9676604317208e`, Codegen, CPM 캐시와 플랫폼별 도구가 필요합니다. 이 캐시는 소스 ZIP에 포함되지 않습니다. Mac과 iOS는 Xcode, Android는 NDK r29, Windows 교차 빌드는 Python 3과 Clang, Rust의 lld-link 및 Windows 헤더와 라이브러리를 사용합니다.
+- 로컬 `.deps`에는 Geode SDK 6.2.1, 바인딩 `a5dce6f769ca335e5bdbfb7e04b691cafb73d46c`, Codegen, CPM 캐시와 플랫폼별 도구가 필요합니다. 이 캐시는 소스 ZIP에 포함되지 않습니다. Mac과 iOS는 Xcode, Android는 NDK r29, Windows 교차 빌드는 Python 3과 Clang, Rust의 lld-link 및 Windows 헤더와 라이브러리를 사용합니다.
 - Windows PC에서는 Visual Studio x64 C++ 도구, Git, CMake와 SDK의 `Geode.lib`를 준비하세요. `GEODE_SDK`와 `GEODE_BINDINGS_REPO_PATH`를 지정하고 PowerShell에서 `.\build-windows.ps1`을 실행합니다.
 
 #### 확인 범위

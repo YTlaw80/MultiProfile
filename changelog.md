@@ -1,3 +1,11 @@
+# v1.0.4
+
+- Fixed a version check that sent players back to Main on Geode 6.2.1 even when another profile was selected.
+- The selected slot takes effect on restart. Multi Profile verifies the loader version and save paths before switching. This build targets Geode 6.2.1 specifically.
+
+- Geode 6.2.1에서 다른 프로필을 선택해도 Main으로 돌아가던 버전 검사 오류를 수정했습니다.
+- 선택한 프로필은 재시작 후 적용됩니다. 전환 전에 로더 버전과 저장 경로를 확인하며, 이번 빌드는 Geode 6.2.1 전용입니다.
+
 # v1.0.3
 
 - Profile lists open faster, especially when you have many named profiles.

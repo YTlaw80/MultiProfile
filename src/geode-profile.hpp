@@ -6,7 +6,7 @@
 #include <Geode/utils/addresser.hpp>
 #include <loader/ModImpl.hpp>
 
-// 6.1.0 caches m_saveDirPath before any early mod runs. The non-Windows
+// Geode 6.2.1 caches m_saveDirPath before any early mod runs. The non-Windows
 // loaders export this SDK accessor; the Windows import library omits it.
 #ifdef GEODE_IS_WINDOWS
 geode::Mod::Impl* geode::ModImpl::getImpl(geode::Mod* mod) {
@@ -69,8 +69,11 @@ struct State {
 };
 inline size_t activate(fs::path const& root,int slot,bool& committed) {
     auto loader=Loader::get();
-    if (loader->getVersion()!=VersionInfo(6,1,0))
-        throw std::runtime_error("Requires Geode 6.1.0");
+    // ModImpl is private. Never write through an unverified SDK layout.
+    auto const running=loader->getVersion();
+    auto const target=Mod::get()->getMetadata().getGeodeVersion();
+    if (target!=VersionInfo(6,2,1) || running!=target)
+        throw std::runtime_error(fmt::format("Unsupported Geode {} (profile layout verified for 6.2.1)",running.toVString()));
     Roots main={dirs::getModsSaveDir().native(),dirs::getModConfigDir().native(),
                 dirs::getModPersistentDir().native(),dirs::getGeodeResourcesDir().native()};
     auto mods=loader->getAllMods();
